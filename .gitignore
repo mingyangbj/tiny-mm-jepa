@@ -12,9 +12,10 @@ venv/
 # macOS
 .DS_Store
 
-# Heavy binary artifacts (keep lightweight JSON metrics and SVG charts tracked)
+# Heavy / local binary artifacts (keep lightweight JSON metrics and SVG charts tracked)
 outputs/*.pt
 outputs/*.mp4
 outputs/*.wav
 outputs/*.aiff
+outputs/github_mobile.png
 outputs/_video_tmp/

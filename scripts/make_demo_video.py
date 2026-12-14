@@ -128,6 +128,18 @@ SCENES = [
             "离大模型还差得远。代码和实验我都开源了，一起期待孙俊涵同学的新论文，也欢迎大家批评指正。"
         ),
     },
+    {
+        "id": "github",
+        "tag": "06 / 开源仓库地址",
+        "subtitle_lines": [
+            "GitHub 搜索 mingyangbj / tiny-mm-jepa 即可找到仓库，",
+            "欢迎去看看代码，多提宝贵建议！",
+        ],
+        "narration": (
+            "GitHub搜 mingyangbj 下的 tiny mm jepa 就能找到这个仓库，"
+            "欢迎大家去看看代码，多提宝贵建议！"
+        ),
+    },
 ]
 
 
@@ -720,6 +732,107 @@ def render_scene_scaling(
     return img
 
 
+def _prepare_mobile_mockup(screenshot_path: Path, target_w: int = 500) -> Image.Image:
+    """Crop browser scrollbar and fit mobile GitHub screenshot cleanly into a phone frame."""
+    raw = Image.open(screenshot_path).convert("RGB")
+    rw, rh = raw.size
+    # Trim thin right-side scrollbar (~3.5% of width) so it looks like a native mobile capture
+    crop_right = int(rw * 0.962)
+    cropped = raw.crop((0, 0, crop_right, rh))
+    cw, ch = cropped.size
+    target_h = int(round(ch * (target_w / cw)))
+    resized = cropped.resize((target_w, target_h), Image.Resampling.LANCZOS)
+
+    # Rounded mask for inner screen
+    radius = 36
+    mask = Image.new("L", (target_w, target_h), 0)
+    mdraw = ImageDraw.Draw(mask)
+    mdraw.rounded_rectangle((0, 0, target_w - 1, target_h - 1), radius=radius, fill=255)
+
+    bezel = 16
+    phone_w = target_w + bezel * 2
+    phone_h = target_h + bezel * 2 + 26
+    canvas = Image.new("RGBA", (phone_w, phone_h), (0, 0, 0, 0))
+    cdraw = ImageDraw.Draw(canvas, "RGBA")
+    # Outer phone chassis
+    cdraw.rounded_rectangle(
+        (0, 0, phone_w - 1, phone_h - 1),
+        radius=radius + 14,
+        fill=(15, 23, 42, 255),
+        outline=(100, 116, 139, 210),
+        width=4,
+    )
+    # Subtle notch / speaker pill at top
+    cdraw.rounded_rectangle(
+        (phone_w // 2 - 46, 12, phone_w // 2 + 46, 22),
+        radius=5,
+        fill=(51, 65, 85, 220),
+    )
+    canvas.paste(resized, (bezel, bezel + 18), mask)
+
+    # Highlight ring around the repo header (`mingyangbj / tiny-mm-jepa`) near top of screenshot
+    hl_y0 = bezel + 18 + int(target_h * 0.065)
+    hl_y1 = bezel + 18 + int(target_h * 0.245)
+    cdraw.rounded_rectangle(
+        (bezel + 8, hl_y0, bezel + target_w - 8, hl_y1),
+        radius=16,
+        outline=(*ACCENT_GREEN, 230),
+        width=4,
+    )
+    return canvas
+
+
+def render_scene_github(
+    p: float,
+    global_p: float,
+    meta: dict[str, Any],
+    phone_mockup: Image.Image | None,
+) -> Image.Image:
+    img = BASE_BG.copy()
+    draw = draw_header_and_subtitles(img, meta["tag"], meta["subtitle_lines"], global_p)
+
+    f_title = get_font(44, bold=True)
+    title = "GitHub 开源仓库（可直接搜索）"
+    tw = draw.textbbox((0, 0), title, font=f_title)[2]
+    draw.text(((W - tw) // 2, 146), title, font=f_title, fill=TEXT_MAIN)
+
+    # Highlighted search URL pill right below title
+    url_txt = "github.com/mingyangbj/tiny-mm-jepa"
+    f_url = get_font(32, bold=True)
+    uw = draw.textbbox((0, 0), url_txt, font=f_url)[2]
+    ux0 = (W - uw - 64) // 2
+    draw.rounded_rectangle(
+        (ux0, 214, ux0 + uw + 64, 282),
+        radius=20,
+        fill=(16, 185, 129, 34),
+        outline=(16, 185, 129, 200),
+        width=2,
+    )
+    draw.text((ux0 + 32, 230), url_txt, font=f_url, fill=ACCENT_GREEN)
+
+    # Smooth slide-up entrance for mobile GitHub screenshot mockup
+    a = ease_out(min(1.0, p / 0.25))
+    if phone_mockup is not None:
+        pw, ph = phone_mockup.size
+        px = (W - pw) // 2
+        py = 312 + int((1.0 - a) * 55)
+        # Soft drop shadow
+        draw.rounded_rectangle(
+            (px + 10, py + 16, px + pw + 10, py + ph + 16),
+            radius=50,
+            fill=(0, 0, 0, int(125 * a)),
+        )
+        img.paste(phone_mockup, (px, py), phone_mockup)
+
+    # Small footer tag right above subtitles
+    f_ft = get_font(26, bold=False)
+    ft_txt = "MIT 协议开源 · 含 6 项 SADL 单元测试与一键复现脚本"
+    fw = draw.textbbox((0, 0), ft_txt, font=f_ft)[2]
+    draw.text(((W - fw) // 2, 1492), ft_txt, font=f_ft, fill=TEXT_MUTED)
+
+    return img
+
+
 # ---------------------------------------------------------------------------
 # Audio synthesis & FFmpeg assembly
 # ---------------------------------------------------------------------------
@@ -773,6 +886,7 @@ def _synthesize_dashscope_wav(
 def synthesize_scene_audio(
     tmp_dir: Path,
     *,
+    scenes: list[dict[str, Any]] = SCENES,
     tts_backend: str = "say",
     say_voice: str = "Tingting",
     dashscope_model: str = "qwen-audio-3.1-tts-flash",
@@ -789,7 +903,7 @@ def synthesize_scene_audio(
             "when --tts-backend=dashscope"
         )
 
-    for idx, sc in enumerate(SCENES):
+    for idx, sc in enumerate(scenes):
         wav_padded = tmp_dir / f"scene_{idx}_pad.wav"
         if tts_backend == "dashscope":
             raw_audio = tmp_dir / f"scene_{idx}.wav"
@@ -855,22 +969,28 @@ def synthesize_scene_audio(
     return durations, full_audio
 
 
-def save_script_markdown(durations: list[float], output_path: Path) -> None:
+def save_script_markdown(
+    durations: list[float],
+    output_path: Path,
+    *,
+    scenes: list[dict[str, Any]] = SCENES,
+) -> None:
     lines = [
         "# 短视频口播与分镜脚本（谦虚学习复现版）",
         "",
         f"- **规格**：1080×1920（9:16 竖屏，30fps，总时长约 {sum(durations):.1f} 秒）",
+        "- **仓库地址**：https://github.com/mingyangbj/tiny-mm-jepa",
         "- **推荐标题（任选）**：",
         "  - `趁浙大 JEPA 新论文还没开源，对照作者已开源的 SADL 做了个基础原理验证`",
         "  - `不吹牛｜照着孙俊涵开源的 SADL 复现了一版多模态 JEPA，实测防坍塌真管用`",
         "- **推荐简介 / 置顶评论**：",
-        "  > 声明：这不是作者尚未公开的新论文《真正的智能》，只是对照孙俊涵同学已开源的 SADL（github.com/zju3dv/SADL）做的一个合成场景下的小规模原理验证和学习记录。代码与实验已开源，欢迎大家交流指正！",
+        "  > 声明：这不是作者尚未公开的新论文《真正的智能》，只是对照孙俊涵同学已开源的 SADL（github.com/zju3dv/SADL）做的一个合成场景下的小规模原理验证和学习记录。代码与实验已开源在 github.com/mingyangbj/tiny-mm-jepa，欢迎大家交流指正！",
         "",
         "---",
         "",
     ]
     t_cur = 0.0
-    for sc, dur in zip(SCENES, durations):
+    for sc, dur in zip(scenes, durations):
         lines.append(f"## {sc['tag']}（{t_cur:.1f}s – {t_cur + dur:.1f}s，{dur:.1f}s）")
         lines.append(f"- **屏幕字幕**：{' '.join(sc['subtitle_lines'])}")
         lines.append(f"- **口播文案**：{sc['narration']}")
@@ -884,12 +1004,22 @@ def main() -> None:
     parser.add_argument("--tts-backend", choices=["say", "dashscope"], default="say")
     parser.add_argument("--say-voice", type=str, default="Tingting")
     parser.add_argument("--dashscope-model", type=str, default="qwen-audio-3.1-tts-flash")
+    parser.add_argument(
+        "--github-screenshot",
+        type=str,
+        default=str(ROOT / "outputs" / "github_mobile.png"),
+        help="Optional mobile screenshot of the GitHub repo shown in the outro scene",
+    )
     args = parser.parse_args()
 
     results_path = ROOT / "outputs" / "experiment_results.json"
     if not results_path.exists():
         raise FileNotFoundError(f"Run scripts/run_experiments.py first to create {results_path}")
     results = json.loads(results_path.read_text(encoding="utf-8"))
+
+    gh_path = Path(args.github_screenshot)
+    phone_mockup = _prepare_mobile_mockup(gh_path, target_w=480) if gh_path.exists() else None
+    active_scenes = SCENES if phone_mockup is not None else [s for s in SCENES if s["id"] != "github"]
 
     tmp_dir = ROOT / "outputs" / "_video_tmp"
     if tmp_dir.exists():
@@ -899,6 +1029,7 @@ def main() -> None:
     print(f"1/4 Synthesizing Chinese voiceover segments (backend={args.tts_backend})...")
     durations, full_audio = synthesize_scene_audio(
         tmp_dir,
+        scenes=active_scenes,
         tts_backend=args.tts_backend,
         say_voice=args.say_voice,
         dashscope_model=args.dashscope_model,
@@ -908,7 +1039,7 @@ def main() -> None:
     print(f"    Scene durations: {durations} -> total {total_dur:.2f}s ({total_frames} frames)")
 
     script_md = ROOT / "outputs" / "video_script.md"
-    save_script_markdown(durations, script_md)
+    save_script_markdown(durations, script_md, scenes=active_scenes)
 
     print("2/4 Precomputing real 2D physical rollout frames...")
     world_frames_count = int(round(durations[1] * FPS))
@@ -937,7 +1068,7 @@ def main() -> None:
     assert proc.stdin is not None
 
     frame_counter = 0
-    for sc, dur in zip(SCENES, durations):
+    for sc, dur in zip(active_scenes, durations):
         n_sc = int(round(dur * FPS))
         for local_i in range(n_sc):
             p = local_i / max(1, n_sc - 1)
@@ -950,8 +1081,10 @@ def main() -> None:
                 frame = render_scene_collapse(p, global_p, sc, results)
             elif sc["id"] == "mutual":
                 frame = render_scene_mutual(p, global_p, sc, results)
-            else:
+            elif sc["id"] == "scaling":
                 frame = render_scene_scaling(p, global_p, sc, results)
+            else:
+                frame = render_scene_github(p, global_p, sc, phone_mockup)
             proc.stdin.write(frame.tobytes())
             frame_counter += 1
 
