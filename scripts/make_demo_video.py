@@ -303,7 +303,6 @@ def render_scene_intro(p: float, global_p: float, meta: dict[str, Any]) -> Image
 
 def precompute_world_rollout(num_frames: int) -> list[dict[str, Any]]:
     """Simulate a smooth real physical trajectory using mm_jepa.data physics & renderer."""
-    rng = np.random.default_rng(2026)
     coords = np.linspace(-1.0, 1.0, 96, dtype=np.float32)  # crisp 96x96 render for video display
     gx, gy = np.meshgrid(coords, coords)
 
