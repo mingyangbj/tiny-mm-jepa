@@ -66,13 +66,13 @@ SCENES = [
         "id": "intro",
         "tag": "01 / 写在前面",
         "subtitle_lines": [
-            "趁新论文还没开源，对照孙俊涵已开源的 SADL 代码，",
-            "自己动手复现并搭了个小实验，做了一下基本原理验证。",
+            "听说孙俊涵同学的 JEPA 新进展非常期待，忍不住先对照",
+            "他已开源的 SADL 代码动手复现，做个基础原理验证。",
         ],
         "narration": (
-            "最近刷到浙大孙俊涵同学关于JEPA的讨论，特别受启发。"
-            "趁新论文还没开源，我先对照他已经开源的SADL防坍塌代码，"
-            "自己从零复现并搭了个小实验，做了一下基本原理验证。"
+            "最近听说浙大孙俊涵同学在JEPA上有了新突破，真的非常期待！"
+            "等新论文的同时忍不住手痒，我先对照他已经开源的SADL防坍塌代码，"
+            "自己从零复现了一遍，搭了个小实验做基础原理验证。"
         ),
     },
     {
@@ -130,14 +130,14 @@ SCENES = [
     },
     {
         "id": "github",
-        "tag": "06 / 开源仓库地址",
+        "tag": "06 / 开源代码参考",
         "subtitle_lines": [
-            "GitHub 搜索 mingyangbj / tiny-mm-jepa 即可找到仓库，",
-            "欢迎去看看代码，多提宝贵建议！",
+            "完整的实验代码与单元测试都已经整理开源，",
+            "感兴趣的朋友可以参考交流，欢迎多提宝贵建议！",
         ],
         "narration": (
-            "GitHub搜 mingyangbj 下的 tiny mm jepa 就能找到这个仓库，"
-            "欢迎大家去看看代码，多提宝贵建议！"
+            "完整的实验代码和单元测试都已经整理开源了，"
+            "感兴趣的朋友可以一起交流，欢迎在评论区多提宝贵建议！"
         ),
     },
 ]
@@ -214,9 +214,9 @@ def draw_header_and_subtitles(
     draw.rounded_rectangle((56, 56, 56 + tw + 44, 114), radius=29, fill=(16, 185, 129, 34), outline=(16, 185, 129, 140), width=2)
     draw.text((78, 70), tag, font=f_tag, fill=ACCENT_GREEN)
 
-    # Top-right subtle badge
+    # Top-right subtle badge (no external platform name to stay XHS-friendly)
     f_badge = get_font(24, bold=False)
-    badge_txt = "GitHub: tiny-mm-jepa"
+    badge_txt = "tiny-mm-jepa · 学习复现"
     bw = draw.textbbox((0, 0), badge_txt, font=f_badge)[2]
     draw.text((W - 56 - bw, 72), badge_txt, font=f_badge, fill=TEXT_MUTED)
 
@@ -243,10 +243,10 @@ def render_scene_intro(p: float, global_p: float, meta: dict[str, Any]) -> Image
 
     # Main headline with gentle stagger
     lines = [
-        ("趁新论文还没开源", TEXT_MUTED, 52, False, 0.0),
-        ("对照孙俊涵开源的 SADL", ACCENT_GREEN, 66, True, 0.12),
-        ("做了个多模态 JEPA", TEXT_MAIN, 66, True, 0.24),
-        ("基本原理验证", ACCENT_BLUE, 72, True, 0.36),
+        ("非常期待浙大 JEPA 新成果", TEXT_MUTED, 52, False, 0.0),
+        ("先对照孙俊涵开源的 SADL", ACCENT_GREEN, 64, True, 0.12),
+        ("动手复现多模态 JEPA", TEXT_MAIN, 66, True, 0.24),
+        ("做个基础原理验证", ACCENT_BLUE, 70, True, 0.36),
     ]
     y = 260
     for text, color, sz, bold, delay in lines:
@@ -267,7 +267,7 @@ def render_scene_intro(p: float, global_p: float, meta: dict[str, Any]) -> Image
         draw_rounded_card(draw, (64, cy, W - 64, cy + 430), fill=(22, 32, 54, int(240 * a_card)))
         f_hd = get_font(36, bold=True)
         f_bd = get_font(30, bold=False)
-        draw.text((104, cy + 40), "先说清楚定位（不吹牛、不标题党）", font=f_hd, fill=ACCENT_AMBER)
+        draw.text((104, cy + 40), "先说明一下实验定位（纯学习复现）", font=f_hd, fill=ACCENT_AMBER)
         bullets = [
             ("核心防坍塌：", "对照 zju3dv/SADL（arXiv:2611.21596）复现"),
             ("实测验证：", "防表征坍塌 + 三模态互学 + 小规模 Scaling"),
@@ -720,7 +720,7 @@ def render_scene_scaling(
         closing = [
             ("1. 这不是「真正的智能」", "只是在 32×32 合成物理小世界里做的玩具级验证，", "离真实视频、开放语言和大规模 Scaling 还差得远。"),
             ("2. 致敬原作者团队", "防坍塌核心完全基于浙大孙俊涵等开源的 SADL 论文，", "很期待作者后续正式放出新论文与开源代码。"),
-            ("3. 全部代码与实验开源：tiny-mm-jepa", "含 6 项 SADL 数学单元测试与一键复现脚本（支持 Mac MPS），", "欢迎各位大佬在评论区和 GitHub 批评指正、一起交流！"),
+            ("3. 全部代码与实验开源：tiny-mm-jepa", "含 6 项 SADL 数学单元测试与一键复现脚本（支持 Mac MPS），", "欢迎各位大佬在评论区批评指正、一起交流！"),
         ]
         ly = cy + 114
         for hd, l1, l2 in closing:
@@ -792,23 +792,23 @@ def render_scene_github(
     draw = draw_header_and_subtitles(img, meta["tag"], meta["subtitle_lines"], global_p)
 
     f_title = get_font(44, bold=True)
-    title = "GitHub 开源仓库（可直接搜索）"
+    title = "实验代码与复现记录已开源"
     tw = draw.textbbox((0, 0), title, font=f_title)[2]
     draw.text(((W - tw) // 2, 146), title, font=f_title, fill=TEXT_MAIN)
 
-    # Highlighted search URL pill right below title
-    url_txt = "github.com/mingyangbj/tiny-mm-jepa"
-    f_url = get_font(32, bold=True)
+    # Clean project-name pill (no external domain / platform keyword for XHS compliance)
+    url_txt = "开源项目：tiny-mm-jepa"
+    f_url = get_font(34, bold=True)
     uw = draw.textbbox((0, 0), url_txt, font=f_url)[2]
-    ux0 = (W - uw - 64) // 2
+    ux0 = (W - uw - 68) // 2
     draw.rounded_rectangle(
-        (ux0, 214, ux0 + uw + 64, 282),
+        (ux0, 214, ux0 + uw + 68, 282),
         radius=20,
         fill=(16, 185, 129, 34),
         outline=(16, 185, 129, 200),
         width=2,
     )
-    draw.text((ux0 + 32, 230), url_txt, font=f_url, fill=ACCENT_GREEN)
+    draw.text((ux0 + 34, 229), url_txt, font=f_url, fill=ACCENT_GREEN)
 
     # Smooth slide-up entrance for mobile GitHub screenshot mockup
     a = ease_out(min(1.0, p / 0.25))
@@ -981,10 +981,10 @@ def save_script_markdown(
         f"- **规格**：1080×1920（9:16 竖屏，30fps，总时长约 {sum(durations):.1f} 秒）",
         "- **仓库地址**：https://github.com/mingyangbj/tiny-mm-jepa",
         "- **推荐标题（任选）**：",
-        "  - `趁浙大 JEPA 新论文还没开源，对照作者已开源的 SADL 做了个基础原理验证`",
-        "  - `不吹牛｜照着孙俊涵开源的 SADL 复现了一版多模态 JEPA，实测防坍塌真管用`",
-        "- **推荐简介 / 置顶评论**：",
-        "  > 声明：这不是作者尚未公开的新论文《真正的智能》，只是对照孙俊涵同学已开源的 SADL（github.com/zju3dv/SADL）做的一个合成场景下的小规模原理验证和学习记录。代码与实验已开源在 github.com/mingyangbj/tiny-mm-jepa，欢迎大家交流指正！",
+        "  - `非常期待浙大 JEPA 新成果！忍不住先对照孙俊涵开源的 SADL 动手复现验证了一下`",
+        "  - `等 JEPA 新论文手痒了｜照着孙俊涵开源的 SADL 复现一版多模态小实验，防坍塌真管用`",
+        "- **推荐简介（小红书合规版，不含站外导流词）**：",
+        "  > 声明：这不是作者尚未公开的新论文《真正的智能》，只是因为非常期待，先对照孙俊涵同学已开源的 SADL 做了一个合成场景下的小规模原理验证和学习记录。代码与实验已整理开源（tiny-mm-jepa），欢迎评论区交流指正！",
         "",
         "---",
         "",
