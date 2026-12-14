@@ -66,13 +66,13 @@ SCENES = [
         "id": "intro",
         "tag": "01 / 写在前面",
         "subtitle_lines": [
-            "听说孙俊涵同学的 JEPA 新进展非常期待，忍不住先对照",
-            "他已开源的 SADL 代码动手复现，做个基础原理验证。",
+            "非常期待《真正的智能》，因为还没开源，先自己动手",
+            "对照孙俊涵已开源的 SADL 复现一版，做个原理验证。",
         ],
         "narration": (
-            "最近听说浙大孙俊涵同学在JEPA上有了新突破，真的非常期待！"
-            "等新论文的同时忍不住手痒，我先对照他已经开源的SADL防坍塌代码，"
-            "自己从零复现了一遍，搭了个小实验做基础原理验证。"
+            "最近听说浙大孙俊涵同学在JEPA上有了新突破，非常期待！"
+            "不过他最新的《真正的智能》还没开源，等得有点手痒，所以我先自己动手，"
+            "对照他之前已经开源的SADL防坍塌代码从零复现了一遍，搭了个小实验做基础原理验证。"
         ),
     },
     {
@@ -243,10 +243,10 @@ def render_scene_intro(p: float, global_p: float, meta: dict[str, Any]) -> Image
 
     # Main headline with gentle stagger
     lines = [
-        ("非常期待浙大 JEPA 新成果", TEXT_MUTED, 52, False, 0.0),
-        ("先对照孙俊涵开源的 SADL", ACCENT_GREEN, 64, True, 0.12),
-        ("动手复现多模态 JEPA", TEXT_MAIN, 66, True, 0.24),
-        ("做个基础原理验证", ACCENT_BLUE, 70, True, 0.36),
+        ("非常期待《真正的智能》", TEXT_MUTED, 52, False, 0.0),
+        ("还没开源 · 先自己动手", ACCENT_AMBER, 58, True, 0.12),
+        ("对照孙俊涵开源的 SADL", ACCENT_GREEN, 64, True, 0.24),
+        ("复现多模态 JEPA 做验证", ACCENT_BLUE, 64, True, 0.36),
     ]
     y = 260
     for text, color, sz, bold, delay in lines:
