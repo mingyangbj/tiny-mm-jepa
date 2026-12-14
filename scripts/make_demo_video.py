@@ -257,16 +257,19 @@ def render_scene_intro(p: float, global_p: float, meta: dict[str, Any]) -> Image
         f_bd = get_font(30, bold=False)
         draw.text((104, cy + 40), "先说清楚定位（不吹牛、不标题党）", font=f_hd, fill=ACCENT_AMBER)
         bullets = [
-            ("✓  核心防坍塌：", "对照 zju3dv/SADL（arXiv:2611.21596）从零复现"),
-            ("✓  验证内容：", "防表征坍塌 + 三模态互学 + 小规模 Scaling"),
-            ("✓  诚实边界：", "仅合成环境玩具原型，非未开源的《真正的智能》"),
-            ("✓  运行环境：", "本机 Apple Silicon MPS 实测跑通，代码全开源"),
+            ("核心防坍塌：", "对照 zju3dv/SADL（arXiv:2611.21596）复现"),
+            ("实测验证：", "防表征坍塌 + 三模态互学 + 小规模 Scaling"),
+            ("诚实边界：", "合成环境轻量原型，非未开源的《真正的智能》"),
+            ("运行环境：", "本机 Apple Silicon MPS 跑通，代码全开源"),
         ]
         by = cy + 116
+        f_pre = get_font(28, bold=True)
+        f_bd = get_font(28, bold=False)
         for prefix, body in bullets:
-            draw.text((104, by), prefix, font=get_font(29, bold=True), fill=ACCENT_GREEN)
-            pw = draw.textbbox((0, 0), prefix, font=get_font(29, bold=True))[2]
-            draw.text((104 + pw, by), body, font=f_bd, fill=TEXT_MAIN)
+            draw.ellipse((100, by + 9, 114, by + 23), fill=ACCENT_GREEN)
+            draw.text((130, by), prefix, font=f_pre, fill=ACCENT_GREEN)
+            pw = draw.textbbox((0, 0), prefix, font=f_pre)[2]
+            draw.text((130 + pw, by), body, font=f_bd, fill=TEXT_MAIN)
             by += 72
 
     # Subtle architecture pill preview at bottom
@@ -424,7 +427,7 @@ def render_scene_world(
     draw_rounded_card(draw, (64, 1290, W - 64, 1520), fill=(16, 185, 129, 24), outline=(16, 185, 129, 130))
     draw.text((100, 1318), "端到端 JEPA 训练机制（无 EMA、无像素/Token重建）", font=get_font(30, bold=True), fill=ACCENT_GREEN)
     draw.text((100, 1372), "① 模态内去噪：视觉/雷达做 t+a→t+1，文本做双视角预测", font=get_font(26), fill=TEXT_MAIN)
-    draw.text((100, 1418), "② 跨模态互学：统一条件预测器预测全部 6 个方向 V↔T↔A", font=get_font(26), fill=TEXT_MAIN)
+    draw.text((100, 1418), "② 跨模态互学：统一条件预测器预测全部 6 个方向 V <-> T <-> A", font=get_font(26), fill=TEXT_MAIN)
     draw.text((100, 1464), "③ 防表征坍塌：SIGReg 需求约束 + SADL 供需单侧桥接", font=get_font(26), fill=TEXT_MAIN)
 
     return img
@@ -556,7 +559,7 @@ def render_scene_collapse(
         # Formula strip
         draw_rounded_card(draw, (64, 1390, W - 64, 1524), fill=(15, 23, 42))
         draw.text((96, 1412), "SADL 核心思路（源自 zju3dv/SADL）", font=get_font(26, bold=True), fill=ACCENT_GREEN)
-        draw.text((96, 1456), "仅当编码器供给 k < 投影需求 q 时，施加单侧对数惩罚 [log q - log k]+²", font=get_font(25), fill=TEXT_MAIN)
+        draw.text((96, 1456), "仅当编码器供给 k < 投影需求 q 时，施加单侧惩罚 [log q - log k]+^2", font=get_font(25), fill=TEXT_MAIN)
 
     return img
 
@@ -591,17 +594,17 @@ def render_scene_mutual(
         ("形状识别 Shape", vo["shape1"], mm["shape1"], True),
         ("颜色识别 Color", vo["color1"], mm["color1"], True),
         ("相对空间 Rel-LR", vo["rel_lr"], mm["rel_lr"], True),
-        ("象限定位 Quadrant", vo["quadrant"], mm["quadrant"], True),
+        ("象限定位 Quad", vo["quadrant"], mm["quadrant"], True),
         ("分类均值 Mean", vo["mean_cls_acc"], mm["mean_cls_acc"], True),
-        ("连续坐标 Pos R²", vo["pos1_r2"], mm["pos1_r2"], False),
+        ("连续坐标 Pos R^2", vo["pos1_r2"], mm["pos1_r2"], False),
     ]
 
     bar_anim = ease_out(min(1.0, p / 0.55))
-    bx0 = 330
-    max_bw = 520
+    bx0 = 354
+    max_bw = 445
     ry = 368
     for lbl, v0, v1, is_pct in rows:
-        draw.text((98, ry + 14), lbl, font=get_font(27, bold=True), fill=TEXT_MAIN)
+        draw.text((94, ry + 14), lbl, font=get_font(26, bold=True), fill=TEXT_MAIN)
         # Vision-only bar
         w0 = int(max(4, v0 * max_bw * bar_anim))
         draw.rounded_rectangle((bx0, ry, bx0 + w0, ry + 28), radius=8, fill=(100, 116, 139))
@@ -624,11 +627,11 @@ def render_scene_mutual(
         draw.text((100, ny + 32), "实测踩坑复盘（很真实的发现）", font=get_font(34, bold=True), fill=ACCENT_AMBER)
         notes = [
             ("踩坑现象：", "最初没给传感器加模态内时序预测，传感器直接把输入", TEXT_MAIN),
-            ("", "高斯噪声塞进 60 维隐空间去满足 SIGReg（跨模态 R²=-0.02）", TEXT_MUTED),
+            ("", "高斯噪声塞进 60 维隐空间去满足 SIGReg（跨模态 R^2=-0.02）", TEXT_MUTED),
             ("", "结果不但没对齐，还把噪声梯度传给视觉拖了后腿。", TEXT_MUTED),
             ("定位修复：", "给每个模态都加上模态内去噪预测（视觉/雷达做时序", ACCENT_GREEN),
             ("", "t+a→t+1，文本做同义改写双视角），先剥离私有噪声，", ACCENT_GREEN),
-            ("", "6 个跨模态方向立刻全部打通，视觉坐标 R² 翻倍至 0.94！", ACCENT_GREEN),
+            ("", "6 个跨模态方向立刻全部打通，视觉坐标 R^2 翻倍至 0.94！", ACCENT_GREEN),
         ]
         ly = ny + 100
         for tag_s, txt_s, col in notes:
@@ -686,7 +689,7 @@ def render_scene_scaling(
             ("有效秩 Rank", f"{g['eff_rank_h']:.1f}"),
             ("Var/E(H)", f"{g['centered_frac_h']:.3f}"),
             ("视觉探针", f"{pr['mean_cls_acc']*100:.1f}%"),
-            ("坐标 Pos R²", f"{pr['pos1_r2']:.2f}"),
+            ("坐标 Pos R^2", f"{pr['pos1_r2']:.2f}"),
             ("世界预测 R@5", f"{ret['vision_t+a->vision_t+1']['r@5']*100:.1f}%"),
         ]
         sy = top_y + 136
