@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="620" viewBox="0 0 980 620">
+<style>text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }</style>
+<rect width="980" height="620" fill="#F8FAFC"/>
+<text x="24" y="30" font-size="18" font-weight="800" fill="#0F172A">JEPA Representation Collapse vs. SADL Demand-Supply Geometry</text>
+<rect x="24" y="44" width="12" height="12" rx="3" fill="#E11D48"/><text x="42" y="54" font-size="12" font-weight="600" fill="#1E293B">Vanilla JEPA (No Reg)</text><rect x="234" y="44" width="12" height="12" rx="3" fill="#F59E0B"/><text x="252" y="54" font-size="12" font-weight="600" fill="#1E293B">JEPA + SIGReg Only</text><rect x="444" y="44" width="12" height="12" rx="3" fill="#10B981"/><text x="462" y="54" font-size="12" font-weight="600" fill="#1E293B">JEPA + SIGReg + SADL</text>
+<rect x="20" y="72" width="460" height="255" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="36" y="94" font-size="13" font-weight="700" fill="#0F172A">Encoder Effective Rank (H_vision)</text>
+<text x="34" y="199.5" font-size="10" fill="#64748B" transform="rotate(-90 34 199.5)" text-anchor="middle">Effective Rank</text>
+<line x1="74" y1="293.0" x2="462" y2="293.0" stroke="#F1F5F9" stroke-width="1"/>
+<text x="68" y="296.0" font-size="10" fill="#64748B" text-anchor="end">0.0</text>
+<line x1="74" y1="246.2" x2="462" y2="246.2" stroke="#F1F5F9" stroke-width="1"/>
+<text x="68" y="249.2" font-size="10" fill="#64748B" text-anchor="end">12.4</text>
+<line x1="74" y1="199.5" x2="462" y2="199.5" stroke="#F1F5F9" stroke-width="1"/>
+<text x="68" y="202.5" font-size="10" fill="#64748B" text-anchor="end">24.8</text>
+<line x1="74" y1="152.8" x2="462" y2="152.8" stroke="#F1F5F9" stroke-width="1"/>
+<text x="68" y="155.8" font-size="10" fill="#64748B" text-anchor="end">37.3</text>
+<line x1="74" y1="106.0" x2="462" y2="106.0" stroke="#F1F5F9" stroke-width="1"/>
+<text x="68" y="109.0" font-size="10" fill="#64748B" text-anchor="end">49.7</text>
+<line x1="74" y1="293" x2="462" y2="293" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74.0" y="309" font-size="10" fill="#64748B" text-anchor="middle">Ep 1</text>
+<text x="285.6" y="309" font-size="10" fill="#64748B" text-anchor="middle">Ep 7</text>
+<text x="462.0" y="309" font-size="10" fill="#64748B" text-anchor="middle">Ep 12</text>
+<polyline fill="none" stroke="#E11D48" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="74.0,280.5 109.3,280.7 144.5,280.4 179.8,281.2 215.1,281.4 250.4,281.4 285.6,281.3 320.9,281.3 356.2,281.3 391.5,281.3 426.7,281.3 462.0,281.3"/>
+<circle cx="462.0" cy="281.3" r="3.5" fill="#E11D48"/>
+<polyline fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="74.0,261.4 109.3,256.6 144.5,255.0 179.8,253.9 215.1,252.9 250.4,250.8 285.6,249.0 320.9,247.3 356.2,246.0 391.5,243.6 426.7,242.4 462.0,241.8"/>
+<circle cx="462.0" cy="241.8" r="3.5" fill="#F59E0B"/>
+<polyline fill="none" stroke="#10B981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="74.0,167.1 109.3,147.4 144.5,136.0 179.8,130.6 215.1,126.0 250.4,118.2 285.6,115.1 320.9,110.7 356.2,110.4 391.5,108.1 426.7,107.0 462.0,106.0"/>
+<circle cx="462.0" cy="106.0" r="3.5" fill="#10B981"/>
+<rect x="500" y="72" width="460" height="255" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="516" y="94" font-size="13" font-weight="700" fill="#0F172A">Encoder Centered Energy Fraction (Cov / E[H^2])</text>
+<text x="514" y="199.5" font-size="10" fill="#64748B" transform="rotate(-90 514 199.5)" text-anchor="middle">Var / Total Energy</text>
+<line x1="554" y1="293.0" x2="942" y2="293.0" stroke="#F1F5F9" stroke-width="1"/>
+<text x="548" y="296.0" font-size="10" fill="#64748B" text-anchor="end">0.00</text>
+<line x1="554" y1="246.2" x2="942" y2="246.2" stroke="#F1F5F9" stroke-width="1"/>
+<text x="548" y="249.2" font-size="10" fill="#64748B" text-anchor="end">0.25</text>
+<line x1="554" y1="199.5" x2="942" y2="199.5" stroke="#F1F5F9" stroke-width="1"/>
+<text x="548" y="202.5" font-size="10" fill="#64748B" text-anchor="end">0.50</text>
+<line x1="554" y1="152.8" x2="942" y2="152.8" stroke="#F1F5F9" stroke-width="1"/>
+<text x="548" y="155.8" font-size="10" fill="#64748B" text-anchor="end">0.75</text>
+<line x1="554" y1="106.0" x2="942" y2="106.0" stroke="#F1F5F9" stroke-width="1"/>
+<text x="548" y="109.0" font-size="10" fill="#64748B" text-anchor="end">1.00</text>
+<line x1="554" y1="293" x2="942" y2="293" stroke="#CBD5E1" stroke-width="1"/>
+<text x="554.0" y="309" font-size="10" fill="#64748B" text-anchor="middle">Ep 1</text>
+<text x="765.6" y="309" font-size="10" fill="#64748B" text-anchor="middle">Ep 7</text>
+<text x="942.0" y="309" font-size="10" fill="#64748B" text-anchor="middle">Ep 12</text>
+<polyline fill="none" stroke="#E11D48" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="554.0,265.9 589.3,216.1 624.5,234.5 659.8,220.5 695.1,212.7 730.4,211.3 765.6,210.8 800.9,211.0 836.2,211.2 871.5,210.9 906.7,211.0 942.0,211.0"/>
+<circle cx="942.0" cy="211.0" r="3.5" fill="#E11D48"/>
+<polyline fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="554.0,286.8 589.3,286.9 624.5,283.5 659.8,277.9 695.1,284.8 730.4,282.0 765.6,279.4 800.9,277.2 836.2,277.4 871.5,275.7 906.7,274.0 942.0,273.0"/>
+<circle cx="942.0" cy="273.0" r="3.5" fill="#F59E0B"/>
+<polyline fill="none" stroke="#10B981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="554.0,120.1 589.3,116.5 624.5,114.0 659.8,111.5 695.1,113.1 730.4,111.1 765.6,112.3 800.9,111.6 836.2,108.5 871.5,108.0 906.7,107.8 942.0,107.8"/>
+<circle cx="942.0" cy="107.8" r="3.5" fill="#10B981"/>
+<rect x="20" y="345" width="460" height="255" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="36" y="367" font-size="13" font-weight="700" fill="#0F172A">Encoder Supply Capacity k = min(k_exc, k_tr)</text>
+<text x="34" y="472.5" font-size="10" fill="#64748B" transform="rotate(-90 34 472.5)" text-anchor="middle">Supply k</text>
+<line x1="74" y1="566.0" x2="462" y2="566.0" stroke="#F1F5F9" stroke-width="1"/>
+<text x="68" y="569.0" font-size="10" fill="#64748B" text-anchor="end">0.00</text>
+<line x1="74" y1="519.2" x2="462" y2="519.2" stroke="#F1F5F9" stroke-width="1"/>
+<text x="68" y="522.2" font-size="10" fill="#64748B" text-anchor="end">0.25</text>
+<line x1="74" y1="472.5" x2="462" y2="472.5" stroke="#F1F5F9" stroke-width="1"/>
+<text x="68" y="475.5" font-size="10" fill="#64748B" text-anchor="end">0.50</text>
+<line x1="74" y1="425.8" x2="462" y2="425.8" stroke="#F1F5F9" stroke-width="1"/>
+<text x="68" y="428.8" font-size="10" fill="#64748B" text-anchor="end">0.75</text>
+<line x1="74" y1="379.0" x2="462" y2="379.0" stroke="#F1F5F9" stroke-width="1"/>
+<text x="68" y="382.0" font-size="10" fill="#64748B" text-anchor="end">1.00</text>
+<line x1="74" y1="566" x2="462" y2="566" stroke="#CBD5E1" stroke-width="1"/>
+<text x="74.0" y="582" font-size="10" fill="#64748B" text-anchor="middle">Ep 1</text>
+<text x="285.6" y="582" font-size="10" fill="#64748B" text-anchor="middle">Ep 7</text>
+<text x="462.0" y="582" font-size="10" fill="#64748B" text-anchor="middle">Ep 12</text>
+<polyline fill="none" stroke="#E11D48" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="74.0,559.0 109.3,556.2 144.5,557.0 179.8,556.8 215.1,556.5 250.4,556.5 285.6,556.5 320.9,556.5 356.2,556.5 391.5,556.5 426.7,556.5 462.0,556.5"/>
+<circle cx="462.0" cy="556.5" r="3.5" fill="#E11D48"/>
+<polyline fill="none" stroke="#F59E0B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="74.0,558.0 109.3,556.6 144.5,553.7 179.8,551.0 215.1,554.3 250.4,552.3 285.6,550.6 320.9,549.3 356.2,549.2 391.5,548.2 426.7,547.3 462.0,546.8"/>
+<circle cx="462.0" cy="546.8" r="3.5" fill="#F59E0B"/>
+<polyline fill="none" stroke="#10B981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" points="74.0,477.1 109.3,461.3 144.5,452.3 179.8,447.8 215.1,444.7 250.4,438.1 285.6,436.1 320.9,432.3 356.2,431.1 391.5,429.1 426.7,428.0 462.0,427.2"/>
+<circle cx="462.0" cy="427.2" r="3.5" fill="#10B981"/>
+<rect x="500" y="345" width="460" height="255" rx="10" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="516" y="367" font-size="13" font-weight="700" fill="#0F172A">Frozen Vision Encoder (H) Linear Probe Accuracy</text>
+<line x1="548" y1="556.0" x2="942" y2="556.0" stroke="#F1F5F9" stroke-width="1"/>
+<text x="542" y="559.0" font-size="10" fill="#64748B" text-anchor="end">0%</text>
+<line x1="548" y1="512.2" x2="942" y2="512.2" stroke="#F1F5F9" stroke-width="1"/>
+<text x="542" y="515.2" font-size="10" fill="#64748B" text-anchor="end">25%</text>
+<line x1="548" y1="468.5" x2="942" y2="468.5" stroke="#F1F5F9" stroke-width="1"/>
+<text x="542" y="471.5" font-size="10" fill="#64748B" text-anchor="end">50%</text>
+<line x1="548" y1="424.8" x2="942" y2="424.8" stroke="#F1F5F9" stroke-width="1"/>
+<text x="542" y="427.8" font-size="10" fill="#64748B" text-anchor="end">75%</text>
+<line x1="548" y1="381.0" x2="942" y2="381.0" stroke="#F1F5F9" stroke-width="1"/>
+<text x="542" y="384.0" font-size="10" fill="#64748B" text-anchor="end">100%</text>
+<text x="587.4" y="574" font-size="10.5" fill="#334155" text-anchor="middle">Shape</text>
+<rect x="559.7" y="501.5" width="16.4" height="54.5" rx="3" fill="#E11D48"/>
+<text x="568.0" y="497.5" font-size="9" font-weight="600" fill="#334155" text-anchor="middle">31%</text>
+<rect x="579.2" y="486.3" width="16.4" height="69.7" rx="3" fill="#F59E0B"/>
+<text x="587.4" y="482.3" font-size="9" font-weight="600" fill="#334155" text-anchor="middle">40%</text>
+<rect x="598.6" y="496.5" width="16.4" height="59.5" rx="3" fill="#10B981"/>
+<text x="606.8" y="492.5" font-size="9" font-weight="600" fill="#334155" text-anchor="middle">34%</text>
+<text x="666.2" y="574" font-size="10.5" fill="#334155" text-anchor="middle">Color</text>
+<rect x="638.5" y="453.2" width="16.4" height="102.8" rx="3" fill="#E11D48"/>
+<text x="646.8" y="449.2" font-size="9" font-weight="600" fill="#334155" text-anchor="middle">59%</text>
+<rect x="658.0" y="395.1" width="16.4" height="160.9" rx="3" fill="#F59E0B"/>
+<text x="666.2" y="391.1" font-size="9" font-weight="600" fill="#334155" text-anchor="middle">92%</text>
+<rect x="677.4" y="391.0" width="16.4" height="165.0" rx="3" fill="#10B981"/>
+<text x="685.6" y="387.0" font-size="9" font-weight="600" fill="#334155" text-anchor="middle">94%</text>
+<text x="745.0" y="574" font-size="10.5" fill="#334155" text-anchor="middle">Rel-LR</text>
+<rect x="717.3" y="470.6" width="16.4" height="85.4" rx="3" fill="#E11D48"/>
+<text x="725.6" y="466.6" font-size="9" font-weight="600" fill="#334155" text-anchor="middle">49%</text>
+<rect x="736.8" y="469.0" width="16.4" height="87.0" rx="3" fill="#F59E0B"/>
+<text x="745.0" y="465.0" font-size="9" font-weight="600" fill="#334155" text-anchor="middle">50%</text>
+<rect x="756.2" y="461.4" width="16.4" height="94.6" rx="3" fill="#10B981"/>
+<text x="764.4" y="457.4" font-size="9" font-weight="600" fill="#334155" text-anchor="middle">54%</text>
+<text x="823.8" y="574" font-size="10.5" fill="#334155" text-anchor="middle">Quadrant</text>
+<rect x="796.1" y="502.2" width="16.4" height="53.8" rx="3" fill="#E11D48"/>
+<text x="804.4" y="498.2" font-size="9" font-weight="600" fill="#334155" text-anchor="middle">31%</text>
+<rect x="815.6" y="497.4" width="16.4" height="58.6" rx="3" fill="#F59E0B"/>
+<text x="823.8" y="493.4" font-size="9" font-weight="600" fill="#334155" text-anchor="middle">33%</text>
+<rect x="835.0" y="482.4" width="16.4" height="73.6" rx="3" fill="#10B981"/>
+<text x="843.2" y="478.4" font-size="9" font-weight="600" fill="#334155" text-anchor="middle">42%</text>
+<text x="902.6" y="574" font-size="10.5" fill="#334155" text-anchor="middle">Motion</text>
+<rect x="874.9" y="507.7" width="16.4" height="48.3" rx="3" fill="#E11D48"/>
+<text x="883.2" y="503.7" font-size="9" font-weight="600" fill="#334155" text-anchor="middle">28%</text>
+<rect x="894.4" y="514.3" width="16.4" height="41.7" rx="3" fill="#F59E0B"/>
+<text x="902.6" y="510.3" font-size="9" font-weight="600" fill="#334155" text-anchor="middle">24%</text>
+<rect x="913.8" y="513.4" width="16.4" height="42.6" rx="3" fill="#10B981"/>
+<text x="922.0" y="509.4" font-size="9" font-weight="600" fill="#334155" text-anchor="middle">24%</text>
+</svg>
