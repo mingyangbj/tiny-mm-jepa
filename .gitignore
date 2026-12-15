@@ -17,5 +17,8 @@ outputs/*.pt
 outputs/*.mp4
 outputs/*.wav
 outputs/*.aiff
+outputs/*.jpg
 outputs/github_mobile.png
 outputs/_video_tmp/
+outputs/vl_jepa_105m/*.pt
+outputs/vl_jepa_105m/val_samples/
