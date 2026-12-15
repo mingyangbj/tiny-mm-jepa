@@ -64,15 +64,16 @@ ACCENT_PURPLE = (167, 139, 250)
 SCENES = [
     {
         "id": "intro",
-        "tag": "01 / 写在前面",
+        "tag": "01 / 实测结论",
         "subtitle_lines": [
-            "非常期待《真正的智能》，因为还没开源，先自己动手",
-            "对照孙俊涵已开源的 SADL 复现一版，做个原理验证。",
+            "我相信浙大孙俊涵的方向，因为我照着他开源的 SADL，",
+            "真用代码跑通了防坍塌、跨模态互学和 12 倍小规模扩展！",
         ],
         "narration": (
-            "最近听说浙大孙俊涵同学在JEPA上有了新突破，非常期待！"
-            "不过他最新的《真正的智能》还没开源，等得有点手痒，所以我先自己动手，"
-            "对照他之前已经开源的SADL防坍塌代码从零复现了一遍，搭了个小实验做基础原理验证。"
+            "我相信浙大孙俊涵的方向！因为我照着他之前开源的SADL代码，"
+            "真在自己电脑上用代码跑通了JEPA防表征坍塌、三模态互学和十二倍小规模Scaling！"
+            "虽然他最新的《真正的智能》还没开源，我做的只是轻量小实验，"
+            "但实测结果非常惊艳，下面直接看数据和过程。"
         ),
     },
     {
@@ -238,77 +239,85 @@ def draw_header_and_subtitles(
 # ---------------------------------------------------------------------------
 
 def render_scene_intro(p: float, global_p: float, meta: dict[str, Any]) -> Image.Image:
+    """Instant full-visibility hook scene from frame 0 (no slow fade-in, doubles as crisp cover)."""
     img = BASE_BG.copy()
     draw = draw_header_and_subtitles(img, meta["tag"], meta["subtitle_lines"], global_p)
 
-    # Main headline with gentle stagger
+    # Instant bold hook headline (100% visible at frame 0)
     lines = [
-        ("非常期待《真正的智能》", TEXT_MUTED, 52, False, 0.0),
-        ("还没开源 · 先自己动手", ACCENT_AMBER, 58, True, 0.12),
-        ("对照孙俊涵开源的 SADL", ACCENT_GREEN, 64, True, 0.24),
-        ("复现多模态 JEPA 做验证", ACCENT_BLUE, 64, True, 0.36),
+        ("我相信浙大孙俊涵", ACCENT_GREEN, 76, True),
+        ("因为我用代码跑通了", TEXT_MAIN, 64, True),
+        ("SADL 防坍塌 + 跨模态互学", ACCENT_BLUE, 54, True),
+        ("+ 12 倍小规模 Scaling", ACCENT_AMBER, 56, True),
     ]
-    y = 260
-    for text, color, sz, bold, delay in lines:
-        a = ease_out((p - delay) / 0.22)
-        if a <= 0:
-            y += sz + 38
-            continue
+    y = 178
+    for text, color, sz, bold in lines:
         font = get_font(sz, bold=bold)
         tw = draw.textbbox((0, 0), text, font=font)[2]
-        dy = int((1.0 - a) * 32)
-        draw.text(((W - tw) // 2, y + dy), text, font=font, fill=(*color, int(255 * a)))
-        y += sz + 38
+        draw.text(((W - tw) // 2, y), text, font=font, fill=color)
+        y += sz + 30
 
-    # Honest positioning card
-    a_card = ease_out((p - 0.42) / 0.25)
-    if a_card > 0:
-        cy = 760 + int((1.0 - a_card) * 40)
-        draw_rounded_card(draw, (64, cy, W - 64, cy + 430), fill=(22, 32, 54, int(240 * a_card)))
-        f_hd = get_font(36, bold=True)
-        f_bd = get_font(30, bold=False)
-        draw.text((104, cy + 40), "先说明一下实验定位（纯学习复现）", font=f_hd, fill=ACCENT_AMBER)
-        bullets = [
-            ("核心防坍塌：", "对照 zju3dv/SADL（arXiv:2611.21596）复现"),
-            ("实测验证：", "防表征坍塌 + 三模态互学 + 小规模 Scaling"),
-            ("诚实边界：", "合成环境轻量原型，非未开源的《真正的智能》"),
-            ("运行环境：", "本机 Apple Silicon MPS 跑通，代码全开源"),
-        ]
-        by = cy + 116
-        f_pre = get_font(28, bold=True)
-        f_bd = get_font(28, bold=False)
-        for prefix, body in bullets:
-            draw.ellipse((100, by + 9, 114, by + 23), fill=ACCENT_GREEN)
-            draw.text((130, by), prefix, font=f_pre, fill=ACCENT_GREEN)
-            pw = draw.textbbox((0, 0), prefix, font=f_pre)[2]
-            draw.text((130 + pw, by), body, font=f_bd, fill=TEXT_MAIN)
-            by += 72
+    # Instant 3-column proof KPI cards (visible from frame 0, subtle pulse border)
+    pulse = 175 + int(55 * (0.5 + 0.5 * math.sin(p * 4.0 * math.pi)))
+    kpis = [
+        ("SADL 防坍塌", "有效秩 3.65×", "13.6 → 49.7", ACCENT_GREEN),
+        ("三模态互学", "空间 +27.2%", "69.7% → 96.9%", ACCENT_BLUE),
+        ("12× 小扩展", "全程零坍塌", "Pos R^2 = 0.95", ACCENT_AMBER),
+    ]
+    cw = 298
+    gap = 29
+    sx = 64
+    ky = 568
+    for hd, big, sub, col in kpis:
+        draw_rounded_card(draw, (sx, ky, sx + cw, ky + 218), outline=(*col, pulse), width=3)
+        draw.text((sx + 24, ky + 26), hd, font=get_font(26, bold=True), fill=TEXT_MUTED)
+        draw.text((sx + 24, ky + 74), big, font=get_font(36, bold=True), fill=col)
+        draw.text((sx + 24, ky + 144), sub, font=get_font(26, bold=True), fill=TEXT_MAIN)
+        sx += cw + gap
 
-    # Subtle architecture pill preview at bottom
-    a_pill = ease_out((p - 0.62) / 0.25)
-    if a_pill > 0:
-        py = 1260
-        pills = [
-            ("Vision ViT", ACCENT_BLUE),
-            ("Text Transf.", ACCENT_PURPLE),
-            ("4-Ch Radar", ACCENT_AMBER),
-            ("SADL 防坍塌", ACCENT_GREEN),
-        ]
-        pw_each = 218
-        gap = 18
-        start_x = (W - (4 * pw_each + 3 * gap)) // 2
-        for idx, (lbl, col) in enumerate(pills):
-            x0 = start_x + idx * (pw_each + gap)
-            draw.rounded_rectangle(
-                (x0, py, x0 + pw_each, py + 76),
-                radius=18,
-                fill=(*col, int(35 * a_pill)),
-                outline=(*col, int(190 * a_pill)),
-                width=2,
-            )
-            f_p = get_font(26, bold=True)
-            tw = draw.textbbox((0, 0), lbl, font=f_p)[2]
-            draw.text((x0 + (pw_each - tw) // 2, py + 22), lbl, font=f_p, fill=(*col, int(255 * a_pill)))
+    # Humble boundary card (immediately visible, zero waiting)
+    cy = 834
+    draw_rounded_card(draw, (64, cy, W - 64, cy + 420), fill=(22, 32, 54, 242))
+    draw.text((104, cy + 38), "先说明实验边界（谦虚复现 · 实事求是）", font=get_font(34, bold=True), fill=ACCENT_AMBER)
+    bullets = [
+        ("核心防坍塌：", "对照孙俊涵开源的 zju3dv/SADL 从零复现"),
+        ("实测内容：", "防隐藏均值坍塌 + 三模态互学 + 12× Scaling"),
+        ("诚实定位：", "《真正的智能》尚未开源，这是轻量合成小实验"),
+        ("运行环境：", "本机 Apple Silicon MPS 跑通，代码已开源"),
+    ]
+    by = cy + 112
+    f_pre = get_font(28, bold=True)
+    f_bd = get_font(28, bold=False)
+    for prefix, body in bullets:
+        draw.ellipse((100, by + 9, 114, by + 23), fill=ACCENT_GREEN)
+        draw.text((130, by), prefix, font=f_pre, fill=ACCENT_GREEN)
+        pw = draw.textbbox((0, 0), prefix, font=f_pre)[2]
+        draw.text((130 + pw, by), body, font=f_bd, fill=TEXT_MAIN)
+        by += 72
+
+    # Architecture pills (immediately visible)
+    py = 1304
+    pills = [
+        ("Vision ViT", ACCENT_BLUE),
+        ("Text Transf.", ACCENT_PURPLE),
+        ("4-Ch Radar", ACCENT_AMBER),
+        ("SADL 防坍塌", ACCENT_GREEN),
+    ]
+    pw_each = 218
+    p_gap = 18
+    start_x = (W - (4 * pw_each + 3 * p_gap)) // 2
+    for idx, (lbl, col) in enumerate(pills):
+        x0 = start_x + idx * (pw_each + p_gap)
+        draw.rounded_rectangle(
+            (x0, py, x0 + pw_each, py + 76),
+            radius=18,
+            fill=(*col, 38),
+            outline=(*col, 200),
+            width=2,
+        )
+        f_p = get_font(26, bold=True)
+        tw = draw.textbbox((0, 0), lbl, font=f_p)[2]
+        draw.text((x0 + (pw_each - tw) // 2, py + 22), lbl, font=f_p, fill=col)
 
     return img
 
@@ -980,9 +989,10 @@ def save_script_markdown(
         "",
         f"- **规格**：1080×1920（9:16 竖屏，30fps，总时长约 {sum(durations):.1f} 秒）",
         "- **仓库地址**：https://github.com/mingyangbj/tiny-mm-jepa",
-        "- **推荐标题（任选）**：",
-        "  - `非常期待浙大 JEPA 新成果！忍不住先对照孙俊涵开源的 SADL 动手复现验证了一下`",
-        "  - `等 JEPA 新论文手痒了｜照着孙俊涵开源的 SADL 复现一版多模态小实验，防坍塌真管用`",
+        "- **推荐标题（任选，均 <= 20 字）**：",
+        "  - `我相信浙大孙俊涵！代码跑通JEPA实测`",
+        "  - `实测JEPA跨模态互学+Scaling！`",
+        "  - `期待JEPA！实测跨模态+Scaling`",
         "- **推荐简介（小红书合规版，不含站外导流词）**：",
         "  > 声明：这不是作者尚未公开的新论文《真正的智能》，只是因为非常期待，先对照孙俊涵同学已开源的 SADL 做了一个合成场景下的小规模原理验证和学习记录。代码与实验已整理开源（tiny-mm-jepa），欢迎评论区交流指正！",
         "",
